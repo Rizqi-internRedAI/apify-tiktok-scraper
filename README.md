@@ -71,8 +71,8 @@ of `INPUT_SCHEMA.json` to keep the form focused on what's actually used, but
 | `cookiePool` | array | `[]` | Multiple cookie sets for rotation |
 | `sortBy` | string | `relevance` | Sort order: `relevance` or `latest` |
 | `publishedWithin` | string | `all` | Server-side time filter: `all`, `1d`, `7d`, `30d`, `90d`, `180d` |
-| `dateFrom` | string | `""` | Keep posts published on/after this date (`YYYY-MM-DD` or ISO datetime). Client-side, all modes |
-| `dateTo` | string | `""` | Keep posts published on/before this date (inclusive). Client-side, all modes |
+| `dateFrom` | string | `""` | Keep posts published on/after this date, in WIB (UTC+7): `YYYY-MM-DD` or ISO datetime (WIB unless it has `Z`/an offset). Client-side, all modes |
+| `dateTo` | string | `""` | Keep posts published on/before this date (inclusive, through 23:59 WIB for `YYYY-MM-DD`). Client-side, all modes |
 | `language` | string | `""` | ISO language code to scope search results. Empty by default — `red-pharmatiq-api`'s ingestion pipeline already filters to id/en downstream, so the scrape itself doesn't need to narrow by language |
 | `includeComments` | boolean | `false` | Fetch top-level comments of each job's first `commentVideosLimit` posts (that have comments) |
 | `commentsPerPost` | integer | *(unset, falls back to 20)* | Max comments per post when `includeComments` is on |

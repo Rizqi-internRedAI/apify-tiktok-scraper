@@ -19,6 +19,7 @@ import { toSynapseFormatted } from './normalize/synapse.js';
 import { normalizeClockworksItem } from './normalize/clockworks.js';
 import { normalizeClockworksComment } from './normalize/comment.js';
 import { keepByPostCountry, normalizeCountryList } from './postCountry.js';
+import { parseDateBound } from './dateBounds.js';
 import { extractPostGeo, findCoordinates, placeFields } from './geo.js';
 import { extractProfileFromPage, normalizeProfileSnapshot, parseProfileHtml } from './normalize/profile.js';
 
@@ -310,29 +311,6 @@ function toChromiumLang(code) {
     pt: 'pt-BR,pt;q=0.9',
   };
   return map[code] || 'en-US,en;q=0.9';
-}
-
-/**
- * Parse a date boundary into epoch milliseconds.
- * Accepts 'YYYY-MM-DD' (treated as UTC; endOfDay extends it to 23:59:59.999)
- * or any parseable ISO datetime string (offset honored as given).
- * Returns null when the value is empty.
- */
-function parseDateBound(value, { endOfDay = false } = {}) {
-  if (value === undefined || value === null) return null;
-  const trimmed = String(value).trim();
-  if (!trimmed) return null;
-
-  if (/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) {
-    const time = endOfDay ? 'T23:59:59.999Z' : 'T00:00:00.000Z';
-    return new Date(`${trimmed}${time}`).getTime();
-  }
-
-  const ms = new Date(trimmed).getTime();
-  if (Number.isNaN(ms)) {
-    throw new Error(`Invalid date: "${trimmed}". Use YYYY-MM-DD or an ISO datetime string.`);
-  }
-  return ms;
 }
 
 /**

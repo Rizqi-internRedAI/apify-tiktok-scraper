@@ -107,14 +107,14 @@
     "dateFrom": {
       "title": "Date From",
       "type": "string",
-      "description": "Only keep posts published on or after this date. Accepts 'YYYY-MM-DD' or an ISO datetime string (e.g. '2025-01-01' or '2025-01-01T00:00:00Z'). Applied client-side to all modes; can be combined with dateTo.",
+      "description": "Only keep posts published on or after this date, in WIB (UTC+7). Accepts 'YYYY-MM-DD' (from 00:00 WIB) or an ISO datetime string (WIB unless it carries Z or an offset). Applied client-side to all modes; can be combined with dateTo.",
       "default": "",
       "editor": "textfield"
     },
     "dateTo": {
       "title": "Date To",
       "type": "string",
-      "description": "Only keep posts published on or before this date. Accepts 'YYYY-MM-DD' (inclusive, through end of day UTC) or an ISO datetime string. Applied client-side to all modes; can be combined with dateFrom.",
+      "description": "Only keep posts published on or before this date, in WIB (UTC+7). Accepts 'YYYY-MM-DD' (inclusive, through 23:59 WIB) or an ISO datetime string (WIB unless it carries Z or an offset). Applied client-side to all modes; can be combined with dateFrom.",
       "default": "",
       "editor": "textfield"
     },
